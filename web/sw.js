@@ -1,4 +1,4 @@
-var CACHE = "star-goose-v9";
+var CACHE = "star-goose-v10";
 var FILES = [
   "./",
   "./index.html",

@@ -13,8 +13,11 @@ void pictures_sprite(const char *name, int world_x, int world_y, int z, int came
  * key is the original transparent color, 0..15. */
 void pictures_sprite_bank(const char *name, int bank, unsigned offset, int key,
                           int world_x, int world_y, int z, int camera_y);
-/* F8 forces the original picture. VGA is the default when assets/vga loaded. */
+/* F8 forces the original picture. VGA is the default when assets/vga loaded.
+ * The web build asks for VGA with ?vga=1 and switches it with V. */
 void pictures_toggle_vga(void);
+/* Turns the VGA pack on or off. Does nothing when the pack is missing. */
+void pictures_set_vga(int on);
 /* Stamps a high-score name or digit row onto a drifting title sprite. */
 void pictures_score_text(const char *sprite, int world_x, int world_y, int z, int camera_y,
                          const uint8_t *chars, int count, int digits);

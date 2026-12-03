@@ -78,9 +78,23 @@ static int first_scancode(int skip_fixed) {
     return 0;
 }
 
+#if defined(__EMSCRIPTEN__)
+/* The web build asks for the VGA pack with ?vga=1 in the URL. */
+static int web_vga_param(void) {
+    return (int)EM_ASM_INT({
+        return new URLSearchParams(window.location.search).get('vga') === '1' ? 1 : 0;
+    });
+}
+#endif
+
 static void service_keys(void) {
-    /* F5 reloads a browser page, so the picture switch is F8. */
+#if defined(__EMSCRIPTEN__)
+    /* The web build switches the picture pack with V instead of F8. */
+    if (ui_mode != UI_REBIND && IsKeyPressed(KEY_V)) pictures_toggle_vga();
+#else
+    /* F8 switches the picture pack. */
     if (ui_mode != UI_REBIND && IsKeyPressed(KEY_F8)) pictures_toggle_vga();
+#endif
     if (ui_mode == UI_PAUSE) {
         if (key_down(SCAN_F4)) ui_mode = UI_PLAY;
         return;
@@ -292,6 +306,10 @@ int main(void) {
         CloseWindow();
         return 1;
     }
+#if defined(__EMSCRIPTEN__)
+    /* The web build starts on the original art. The URL asks for the VGA pack. */
+    pictures_set_vga(web_vga_param());
+#endif
     sound_init();
 
     Game game;

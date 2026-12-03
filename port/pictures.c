@@ -433,6 +433,11 @@ void pictures_toggle_vga(void) {
     use_vga = !use_vga;
 }
 
+void pictures_set_vga(int on) {
+    if (!vga_atlas_pixels) return;
+    use_vga = on ? 1 : 0;
+}
+
 static void blit_sprite(const AtlasSprite *sprite, int src_dx, int width, int dest_x, int dest_y) {
     const uint8_t *pixels = use_vga ? vga_atlas_pixels : atlas_pixels;
     const uint8_t *opaque = use_vga ? vga_atlas_opaque : 0;
